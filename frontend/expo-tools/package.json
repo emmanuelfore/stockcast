@@ -1,0 +1,1 @@
+{"name":"stockdisplay-expo-tools","private":true,"version":"0.1.0","scripts":{"expo":"expo --version"},"dependencies":{"expo":"latest"},"overrides":{"minimatch":"11.0.19"}}
