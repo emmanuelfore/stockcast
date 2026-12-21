@@ -37,7 +37,7 @@ class MainActivity : Activity() {
         val layout = LinearLayout(this).apply { orientation = LinearLayout.VERTICAL; gravity = Gravity.CENTER; setPadding(70, 35, 70, 35); setBackgroundColor(Color.rgb(42,42,42)) }
         val title = TextView(this).apply { text = "CMD FASHION WHOLESALE TV"; textSize = 32f; setTextColor(Color.rgb(245,79,9)) }
         val hint = TextView(this).apply { text = if (error.isEmpty()) "Enter the local server address, including port" else error; textSize = 18f; setTextColor(Color.WHITE) }
-        val input = EditText(this).apply { setSingleLine(true); hint = "http://192.168.1.100:8080"; setText(prefs.getString("server", "")); textSize = 22f; setTextColor(Color.WHITE); setHintTextColor(Color.LTGRAY) }
+        val input = EditText(this).apply { setSingleLine(true); this.hint = "http://192.168.1.100:8080"; setText(prefs.getString("server", "")); textSize = 22f; setTextColor(Color.WHITE); setHintTextColor(Color.LTGRAY) }
         val button = Button(this).apply { text = "Connect to display"; setOnClickListener {
             val raw = input.text.toString().trim().trimEnd('/')
             try {

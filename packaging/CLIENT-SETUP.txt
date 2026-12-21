@@ -1,0 +1,21 @@
+StockDisplay client setup
+=========================
+
+1. Extract this ZIP into a folder the signed-in Windows user can write to. No .NET
+   or Node installation is needed.
+2. Double-click Launch-Admin.cmd to start the local server and open the admin page.
+3. Set an admin password, then use Database Setup to test the SQL Server connection,
+   discover the schema, map product and stock columns, preview the stock values,
+   and compare at least two known product IDs and quantities before activation.
+4. Use a SQL login with SELECT-only access. The SQL database is not modified.
+5. Use Launch-TV-LAN.cmd only on a trusted private shop network. It binds the server
+   to all network interfaces so the Android TV can connect to the computer's LAN IP.
+   Windows Firewall may ask whether to allow access; allow private networks only.
+   Do not expose port 8080 to the internet or an untrusted network.
+6. The admin app stores its database and protected SQL credentials in the signed-in
+   user's %LOCALAPPDATA%\StockDisplay folder. Keep running StockDisplay as that same
+   Windows user so saved credentials remain decryptable.
+
+The current TV endpoint does not yet use pairing or an access token. This package is
+for controlled client demonstrations until display pairing and LAN transport security
+are added and verified. Uninstalling StockDisplay leaves the user's data folder intact.

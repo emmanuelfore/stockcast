@@ -14,6 +14,18 @@ Open `http://127.0.0.1:8080/admin`, create an administrator password of at least
 
 For a TV on the same private LAN, launch with `-BindAddress <computer-LAN-IP>` and open `http://<computer-LAN-IP>:8080/display`. Permit that TCP port through the Windows firewall for the **private** network only. This build's browser display endpoint is not yet paired or token protected; do not expose the port to the internet or an untrusted LAN.
 
+## Client package for Windows
+
+On the build computer, run:
+
+```powershell
+powershell -ExecutionPolicy Bypass -File scripts/package-windows.ps1
+```
+
+This builds `outputs/StockDisplay-Setup-win-x64.exe` and a portable ZIP. The Windows x64 package includes the .NET runtime and the built frontend; client computers do not need .NET or Node installed. The per-user installer creates Start Menu shortcuts for the local admin page, a private-LAN TV mode, and stopping the server. Uninstall removes the program but leaves `%LOCALAPPDATA%\StockDisplay` data in place. If NSIS cannot run on the build machine, the script builds an equivalent self-contained setup launcher with the local .NET SDK.
+
+The installer is currently unsigned. Sign the setup executable with the product's code-signing certificate before broad client distribution. LAN TV mode is for a trusted private shop network only; display pairing and HTTPS still need to be added before unrestricted production use.
+
 ## Demo walkthrough
 
 1. Open the admin studio and TV preview side by side.

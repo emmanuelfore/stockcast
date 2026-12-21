@@ -229,6 +229,15 @@ function Products() {
   const products = useQuery({ queryKey: ['products', search, page], queryFn: () => api<ProductPage>(`/products?q=${encodeURIComponent(search)}&page=${page}`) });
   const demo = settings.data?.mode === 'demo';
 
+  useEffect(() => {
+    const term = q.trim();
+    const timer = window.setTimeout(() => {
+      setSearch(term.length >= 3 ? term : '');
+      setPage(1);
+    }, term.length >= 3 || term.length === 0 ? 250 : 0);
+    return () => window.clearTimeout(timer);
+  }, [q]);
+
   async function stock(action: string, id: number) {
     try { await api('/simulate', 'POST', { action, id }); qc.invalidateQueries(); }
     catch (e) { alert((e as Error).message); }
@@ -250,8 +259,8 @@ function Products() {
   return (
     <>
       <div className="toolbar">
-        <input value={q} onChange={e => setQ(e.target.value)} onKeyDown={e => { if (e.key === 'Enter') { setSearch(q); setPage(1); } }} placeholder="Search style, SKU or category" />
-        <button className="button dark" onClick={() => { setSearch(q); setPage(1); }}>Search</button>
+        <input value={q} onChange={e => setQ(e.target.value)} placeholder="Type 3+ characters to search style, SKU or category" />
+        {q.trim().length > 0 && q.trim().length < 3 && <span className="muted">Type {3 - q.trim().length} more character{q.trim().length === 2 ? '' : 's'}</span>}
         <span className="pill">{products.data?.total || 0} products</span>
         {!demo && <span className="pill orange">Inventory and pricing are read-only in live mode</span>}
       </div>

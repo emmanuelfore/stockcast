@@ -62,7 +62,7 @@ api.MapGet("/dashboard",async (StoreDb db)=>{
 });
 api.MapGet("/products",async (StoreDb db,string? q,int? page)=>{
     var mode=await Get(db,"mode","demo");var query=db.Products.Where(x=>x.Source==mode);
-    if(!string.IsNullOrWhiteSpace(q)){var term=q.Trim();query=query.Where(x=>x.Name.Contains(term)||x.Sku.Contains(term)||x.Category.Contains(term));}
+    if(!string.IsNullOrWhiteSpace(q)){var term=q.Trim().ToLower();query=query.Where(x=>x.Name.ToLower().Contains(term)||x.Sku.ToLower().Contains(term)||x.Category.ToLower().Contains(term));}
     var total=await query.CountAsync();var p=Math.Max(1,page??1);var rows=await query.OrderBy(x=>x.Id).Skip((p-1)*24).Take(24).ToListAsync();return Results.Ok(new{items=rows.Select(ToDto),total,page=p,pages=(int)Math.Ceiling(total/24d)});
 });
 api.MapGet("/settings",async (StoreDb db)=>Results.Ok(await ReadSettings(db)));
